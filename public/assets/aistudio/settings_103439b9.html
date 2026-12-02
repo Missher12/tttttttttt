@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置 · 审校台</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙</text></svg>">
+<script>document.documentElement.dataset.theme = localStorage.getItem('rs_theme')
+  || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+<style>
+/* ═══ ReviewStudio · 设置中心 Liquid Glass（token/材质与工作台一致）═══ */
+:root[data-theme="light"]{
+  --bg:#ffffff; --fg:#111111; --dim:#595959; --faint:#8c8c8c;
+  --accent:#007aff; --accent-2:#5e5ce6; --accent-glow:rgba(0,122,255,.32);
+  --hi:#ff3b30; --hi-soft:rgba(255,59,48,.12);
+  --mid:#ff9500; --mid-soft:rgba(255,149,0,.16);
+  --lo:#007aff; --lo-soft:rgba(0,122,255,.12);
+  --ok:#34c759;
+  --glass-1:rgba(255,255,255,.52); --glass-2:rgba(255,255,255,.72); --glass-3:rgba(255,255,255,.88);
+  --glass-field:rgba(255,255,255,.6);
+  --hairline:rgba(0,0,0,.08);
+  --edge:rgba(255,255,255,.95); --edge-soft:rgba(255,255,255,.5);
+  --sheen:rgba(255,255,255,.55);
+  --shadow:0 12px 40px rgba(30,38,70,.16),0 2px 8px rgba(30,38,70,.08);
+  --on-accent:#fff;
+  --surface-solid:#ffffff;
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --fg:#f2f2f2; --dim:#9e9e9e; --faint:#6b6b6b;
+  --accent:#0a84ff; --accent-2:#7d7aff; --accent-glow:rgba(10,132,255,.4);
+  --hi:#ff453a; --hi-soft:rgba(255,69,58,.16);
+  --mid:#ff9f0a; --mid-soft:rgba(255,159,10,.16);
+  --lo:#0a84ff; --lo-soft:rgba(10,132,255,.16);
+  --ok:#30d158;
+  --glass-1:rgba(10,10,10,.55); --glass-2:rgba(18,18,20,.68); --glass-3:rgba(26,26,28,.82);
+  --glass-field:rgba(0,0,0,.28);
+  --hairline:rgba(255,255,255,.12);
+  --edge:rgba(255,255,255,.32); --edge-soft:rgba(255,255,255,.14);
+  --sheen:rgba(255,255,255,.09);
+  --shadow:0 12px 40px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4);
+  --on-accent:#fff;
+  --surface-solid:#000000;
+}
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.25,.1,.25,1)}:root{--pagew:max(1360px, 70vw)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#ffffff;color:var(--fg);transition:background .35s,color .35s}
+:root[data-theme="dark"] body{background:var(--bg)}
+:root[data-theme="dark"] body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 46% at 50% 0%,rgba(0,0,0,.02),transparent 62%)}
+:root[data-theme="dark"] body::before{
+  background:radial-gradient(120% 46% at 50% 0%,rgba(255,255,255,.03),transparent 62%)}
+
+header{position:sticky;top:10px;z-index:10;width:100%;max-width:var(--pagew);margin:12px auto 2px;
+  min-height:56px;padding:0 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  border-radius:22px;background:var(--glass-2);
+  -webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:inset 0 0 0 1px var(--hairline),inset 0 1px 0 var(--edge),var(--shadow)}
+h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.2px}
+a{color:var(--accent);text-decoration:none;font-size:13.5px}
+a:hover{text-decoration:underline}
+.spacer{flex:1}
+.pill{font-size:12px;color:var(--dim);background:var(--glass-field);
+  box-shadow:inset 0 0 0 1px var(--hairline);border-radius:99px;padding:5px 13px;
+  display:flex;align-items:center;gap:6px;cursor:pointer}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent),0 0 10px color-mix(in srgb,var(--ok) 55%,transparent)}
+.dot.idle{background:var(--faint)}
+
+main{flex:1;width:100%;max-width:var(--pagew);margin:16px auto 24px;padding:0 24px;display:flex;flex-direction:column}
+.card{background:var(--glass-1);border-radius:20px;padding:16px;margin-bottom:16px;position:relative;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:inset 0 0 0 1px var(--hairline),inset 0 1px 0 var(--edge-soft),var(--shadow);
+  transition:background .35s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,var(--sheen) 0%,transparent 42%),
+             radial-gradient(120% 60% at 50% -10%,var(--edge-soft),transparent 55%);
+  opacity:.4;transition:opacity .45s var(--ease)}
+.card:hover::before{opacity:.7}
+.card>b{font-size:15px;letter-spacing:.2px}
+
+input,select{font:inherit;background:var(--glass-field);color:var(--fg);border:0;
+  border-radius:12px;padding:8px 12px;box-shadow:inset 0 0 0 1px var(--hairline);
+  transition:box-shadow .35s var(--ease)}
+input:focus,select:focus{outline:none;
+  box-shadow:inset 0 0 0 1px var(--hairline),0 0 0 3px var(--accent-glow)}
+button{font:600 13.5px/1.4 inherit;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;
+  color:var(--on-accent);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));
+  box-shadow:0 6px 20px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .5s var(--spring),box-shadow .3s,filter .3s}
+button:hover{filter:brightness(1.06);
+  box-shadow:0 8px 26px var(--accent-glow),0 0 0 3px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.5)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+button.ghost{background:var(--glass-2);color:var(--dim);
+  box-shadow:inset 0 0 0 1px var(--hairline),inset 0 1px 0 var(--edge-soft)}
+button.ghost:hover{color:var(--fg);filter:none;
+  box-shadow:inset 0 0 0 1px var(--hairline),inset 0 1px 0 var(--edge),0 2px 12px rgba(10,15,30,.14)}
+button.danger{background:var(--glass-2);color:var(--hi);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hi) 30%,transparent)}
+button.danger:hover{filter:none;box-shadow:inset 0 0 0 1px var(--hi),0 2px 12px color-mix(in srgb,var(--hi) 25%,transparent)}
+button.mini{padding:5px 13px;font-size:12.5px}
+
+table{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px}
+th,td{text-align:left;padding:8px 12px;vertical-align:top}
+th{color:var(--dim);font-size:12px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+td{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+  background:var(--glass-field)}
+td:first-child{border-left:1px solid var(--hairline);border-radius:12px 0 0 12px}
+td:last-child{border-right:1px solid var(--hairline);border-radius:0 12px 12px 0;white-space:nowrap}
+tbody tr{animation:rowIn .45s var(--spring) both;animation-delay:0ms}
+tbody tr:nth-child(2){animation-delay:40ms} tbody tr:nth-child(3){animation-delay:80ms}
+tbody tr:nth-child(4){animation-delay:120ms} tbody tr:nth-child(5){animation-delay:160ms}
+tbody tr:nth-child(6){animation-delay:200ms} tbody tr:nth-child(7){animation-delay:240ms}
+tbody tr:nth-child(8){animation-delay:320ms} tbody tr:nth-child(9){animation-delay:400ms}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+tbody tr:hover td{background:var(--glass-2)}
+tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+tbody tr.me td:first-child::after{content:"（你）";color:var(--accent);font-size:11px;margin-left:6px}
+
+.rolepill{font-size:12px;font-weight:600;padding:2.5px 10px;border-radius:999px;white-space:nowrap}
+.rolepill.admin{color:var(--accent);background:var(--lo-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.rolepill.user{color:var(--dim);background:var(--glass-field);box-shadow:inset 0 0 0 1px var(--hairline)}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hint{color:var(--dim);font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--hi)}
+.msg{margin-top:10px;min-height:18px;font-size:13px}
+.ops{display:flex;gap:6px;flex-wrap:wrap}
+.llmfield{display:flex;flex-direction:column;gap:4px;flex:1;min-width:190px}
+.llmfield label{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.4px}
+/* ── F-08：三卡统一栅格与 8pt 间距（消灭一高一低）── */
+.card > b{display:block;padding:0 0 8px;border-bottom:1px solid var(--hairline);margin-bottom:12px}
+#llmform .row,#authform .row,#acccard .row{margin-top:8px;align-items:flex-end}
+.llmfield label,#acccard .llmfield label{height:18px;line-height:18px}
+.llmfield input,.llmfield select,#acccard .llmfield input,#acccard .llmfield select{height:38px;margin:0}
+.llm-actions{align-items:center}
+.llm-actions button{height:38px}
+.llm-actions .spacer{flex:1}
+#nadd{height:38px;white-space:nowrap}
+#rows tr{height:44px}
+.pwdrow{display:flex;gap:6px;margin-top:6px}
+.pwdrow input{padding:5px 10px;font-size:12.5px;border-radius:10px;min-width:170px}
+.statlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.statlist li{background:var(--glass-field);border-radius:14px;padding:12px 14px;
+  box-shadow:inset 0 0 0 1px var(--hairline)}
+.statlist b{display:block;font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.4px;margin-bottom:4px}
+.statlist span{font-size:14.5px;font-weight:600}
+.scenechip{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;margin:2px 4px 0 0;
+  background:var(--lo-soft);color:var(--lo);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lo) 30%,transparent)}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(128,136,156,.32);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(128,136,156,.55)}
+*{scrollbar-width:thin;scrollbar-color:rgba(128,136,156,.32) transparent}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+  tbody tr{animation:none!important}
+}
+@media (max-width:640px){ main{padding:0 12px} .card{padding:12px} header{top:8px;margin:8px 8px 0;width:calc(100% - 16px)} }
+
+/* ═══ F-14 移动端精修：44px 触控 + 表格横向滚动 + 字号可读 ═══ */
+@media (max-width:640px){
+  .nav{height:auto;padding:5px 6px}
+  .nav a{height:44px;display:inline-flex;align-items:center;padding:0 10px}
+  .hbar a.logo{width:44px;height:44px}
+  .hbar #theme{width:44px;height:44px}
+  .actions button,.mini,.ghost,#nadd,.field input,.field select,.rolepill,.scenechip{min-height:44px}
+  .actions button,.mini,.ghost,#nadd{min-width:44px}
+  .scrollbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .scrollbox table{min-width:max-content}
+  .field>label{font-size:13px;height:auto;line-height:1.5;margin-bottom:4px}
+  .field .hint{font-size:12px}
+  .group-hd b{font-size:12px}
+  #lmodelChips button{font-size:12px;min-height:36px}
+  .stat .v{font-size:20px}
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  header,.card{background:var(--surface-solid)}
+  td{background:var(--surface-solid)}
+}
+
+/* ── 大屏断点体系（F-04）：1K 基准 / 2K(≥2560) 内容限宽 1600 / 4K(≥3840) 字号微调 ── */
+@media (min-width:2560px){ body{font-size:16px} }
+@media (min-width:3840px){ body{font-size:17px} }
+/* F-06.4：长内容内部滚动，页面级不滚（390 移动端整页滚动例外） */
+#acccard{flex:0 0 auto}
+@media (min-width:641px){ .scrollbox{overflow:auto;max-height:min(40vh,420px)} }
+/* ═══════════════ F-10 设置页重做：统一设计系统（黑白纯色 · 层级化） ═══════════════ */
+main{display:flex;flex-direction:column;gap:16px;padding-bottom:8px}
+@media (min-width:641px){   /* F-06 口径：桌面端页面级不出滚动条，内容在 main 内滚动；390 例外整页滚动 */
+  html,body{height:100%;overflow:hidden}
+  main{overflow-y:auto;min-height:0}
+}
+.card{margin-bottom:0;padding:16px;border-radius:20px}   /* F-10：与 index/admin/dashboard 逐项对齐 */
+.card::before{opacity:.22}
+
+/* 卡头：标题 + 说明 + 右侧操作，统一分隔线 */
+.card-hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px solid var(--hairline)}
+.card-hd h2{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.1px;white-space:nowrap}
+.card-hd .sub{font-size:12.5px;color:var(--faint);font-weight:500;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-hd .spacer{flex:1}
+
+/* 两栏主布局：左模型服务（主区）右状态/外观/访问控制（侧区） */
+.split{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:1180px){.split{grid-template-columns:1fr}}
+
+/* 分组：浅底 inset 面板 */
+.group{padding:14px;border-radius:16px;background:var(--glass-field);
+  box-shadow:inset 0 0 0 1px var(--hairline)}
+.group+.group{margin-top:10px}
+.group-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.group-hd b{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+.group-hd .line{flex:1;height:1px;background:var(--hairline)}
+.group-hd .hint{font-size:12px;margin:0}
+
+/* 表单栅格：字段 = label + 控件，等高对齐 */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.grid2.a{grid-template-columns:1.15fr 1fr}
+.grid3{display:grid;grid-template-columns:2fr 1.2fr .9fr;gap:10px 12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label{font-size:12.5px;font-weight:600;color:var(--dim);letter-spacing:.3px;height:18px;line-height:18px}
+.field input,.field select,.field textarea{height:38px;width:100%}
+.field textarea{height:auto;min-height:76px;font:12.5px/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+.field .hint{margin:0;font-size:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:0}
+.row.between{justify-content:space-between}
+
+/* 服务状态：统计瓷砖 */
+.statlist{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.statlist li{padding:11px 13px;border-radius:14px;background:var(--glass-field);
+  box-shadow:inset 0 0 0 1px var(--hairline);display:flex;flex-direction:column;gap:4px;min-width:0}
+.statlist li b{font-size:12px;color:var(--faint);font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.statlist li span{font-size:13.5px;font-weight:600;line-height:1.45;word-break:break-word}
+
+/* 表格：贴边密度 + 悬浮高亮 + 粘性表头 */
+.scrollbox{border-radius:14px;overflow:auto}
+table{border-spacing:0;font-size:13.5px}
+th{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 12px;
+  border-bottom:1px solid var(--hairline);font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+tbody td{padding:9px 12px;border-top:0;border-bottom:1px solid var(--hairline);
+  background:transparent;border-left:0!important;border-right:0!important;border-radius:0!important;vertical-align:middle}
+tbody tr{animation:none}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+tbody tr.me td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+.ops{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
+.pwdrow{display:flex;gap:6px;margin-top:6px}
+.pwdrow input{height:32px;font-size:12.5px}
+
+/* 按钮层级：主按钮实色 / 次按钮描边 */
+.card .primary,button.primary{background:var(--accent);color:#fff;
+  box-shadow:0 4px 16px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.28)}
+.card .primary:hover{filter:brightness(1.07)}
+button.ghost{background:transparent;color:var(--fg);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
+button.ghost:hover{background:var(--glass-field);filter:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 30%,transparent)}
+.actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:13px;
+  border-top:1px solid var(--hairline);flex-wrap:wrap}
+.actions .spacer{flex:1}
+.actions button{height:38px}
+.actions .hint{margin:0;flex-basis:100%}
+
+/* 外观：分段控件 */
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--glass-field);
+  box-shadow:inset 0 0 0 1px var(--hairline);gap:2px}
+.seg button{background:transparent;color:var(--dim);box-shadow:none;padding:7px 16px;
+  font-size:12.5px;border-radius:9px;filter:none;height:auto}
+.seg button.on{background:var(--fg);color:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.seg button:hover{filter:none;color:var(--fg)}
+.seg button.on:hover{color:var(--bg)}
+
+/* 访问控制：开关行 */
+.switchrow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;
+  background:var(--glass-field);box-shadow:inset 0 0 0 1px var(--hairline)}
+.switchrow .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.switchrow .txt b{font-size:13.5px}
+.switchrow .txt span{font-size:12px;color:var(--faint);line-height:1.5}
+.warnbox{margin-top:10px;padding:10px 13px;border-radius:12px;font-size:12.5px;line-height:1.6;
+  color:var(--hi);background:color-mix(in srgb,var(--hi) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hi) 24%,transparent)}
+.infobox{margin-top:10px;padding:10px 13px;border-radius:12px;font-size:12.5px;line-height:1.6;
+  color:var(--dim);background:var(--glass-field);box-shadow:inset 0 0 0 1px var(--hairline)}
+#lmodelChips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;max-height:88px;overflow:auto}
+#lmodelChips button{margin:0!important;font-size:12px;padding:4px 11px}
+.scenechip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-right:4px;
+  background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--hairline)}
+.rolepill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;
+  background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--hairline);color:var(--dim)}
+.rolepill.admin{color:var(--fg);background:color-mix(in srgb,var(--accent) 16%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)}
+#count{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+#msg{min-height:18px}
+
+@media (max-width:900px){
+  .grid2,.grid2.a,.grid3{grid-template-columns:1fr}
+  .statlist{grid-template-columns:1fr 1fr}
+  .card{padding:14px}
+  .card-hd{flex-wrap:wrap}
+  .card-hd .sub{white-space:normal}
+}
+@media (max-width:640px){
+  .statlist{grid-template-columns:1fr}
+  .actions button{flex:1 1 auto}
+}
+
+/* ═══ F-10.3 统一导航（四页同一组链接/顺序/结构） ═══ */
+header{display:block;padding:0}
+.hbar{display:flex;align-items:center;gap:10px;min-height:56px;width:100%;
+  max-width:var(--pagew);margin:0 auto;padding:0 24px}
+a.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;
+  text-decoration:none;flex:none;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.4)}
+a.brand{display:flex;flex-direction:column;line-height:1.18;font-weight:700;font-size:14.5px;
+  text-decoration:none;color:var(--fg);letter-spacing:-.2px}
+a.brand small{font-size:11px;font-weight:500;color:var(--faint);letter-spacing:.3px}
+.nav{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--glass-field);
+  box-shadow:inset 0 0 0 1px var(--hairline);flex:none}
+.nav a{font:600 12.5px/1.4 inherit;color:var(--dim);text-decoration:none;
+  padding:6px 13px;border-radius:9px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover{color:var(--fg);background:var(--glass-2);text-decoration:none}
+.nav a.on{background:var(--fg);color:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:default}
+.nav a.on:hover{background:var(--fg);color:var(--bg)}
+.nav-actions{display:flex;align-items:center;gap:6px;flex:none}
+button.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0;flex:none;
+  background:var(--glass-2);color:var(--dim);box-shadow:inset 0 0 0 1px var(--hairline);
+  cursor:pointer;font-size:15px;transition:color .25s,background .25s}
+button.iconbtn:hover{color:var(--fg);filter:none;background:var(--glass-3)}
+@media (max-width:640px){ a.brand small{display:none} }
+@media (max-width:520px){ a.brand{display:none} .hbar #who{display:none}
+  .nav a{padding:5px 9px;font-size:11.5px} .hbar{padding:0 12px} }
+
+/* ═══ F-10.4 视觉升级：玻璃胶囊导航（滑动指示块 · spring） ═══ */
+.nav { position:relative; display:inline-flex; align-items:center; gap:0; padding:3px;
+  border-radius:999px; background:var(--glass-field);
+  -webkit-backdrop-filter:blur(14px) saturate(180%); backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--edge-soft); height:34px; flex:none }
+.nav-ind { position:absolute; top:3px; left:0; height:calc(100% - 6px); border-radius:999px;
+  background:var(--navind); box-shadow:0 2px 8px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.5);
+  z-index:0; pointer-events:none }
+.nav.ready .nav-ind { transition:transform .35s var(--spring), width .35s var(--spring) }
+.nav a { position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px;
+  font:600 13px/1 inherit; color:var(--dim); text-decoration:none; padding:0 13px; height:28px;
+  border-radius:999px; transition:color .15s var(--ease), background .15s var(--ease); white-space:nowrap }
+.nav a i { font-style:normal; font-size:13px; opacity:.9 }
+.nav a:hover { color:var(--fg); background:rgba(128,128,128,.06); text-decoration:none }
+.nav a:active { transform:scale(.97) }
+.nav a.on { background:transparent !important; color:var(--fg); font-weight:600 }
+.nav a.on:hover { background:transparent !important }
+.nav a.on:hover { background:transparent }
+.nav a:focus-visible { outline:2px solid var(--accent); outline-offset:1px }
+
+/* ═══ F-10.4 模式段控（玻璃 segmented + 滑动指示块） ═══ */
+.modeseg { position:relative; display:inline-flex; align-items:center; padding:3px; height:34px;
+  border-radius:999px; background:var(--glass-field); flex:none;
+  -webkit-backdrop-filter:blur(14px) saturate(180%); backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--edge-soft);
+  transition:box-shadow .3s var(--ease) }
+.mode-ind { position:absolute; top:3px; left:0; height:calc(100% - 6px); border-radius:999px;
+  background:var(--navind); box-shadow:0 2px 8px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.5);
+  z-index:0; pointer-events:none;
+  transition:transform .35s var(--spring), width .35s var(--spring) }
+.modeseg button { position:relative; z-index:1; display:inline-flex; align-items:center; gap:4px;
+  background:transparent !important; color:var(--dim); box-shadow:none !important; border:0;
+  border-radius:999px; padding:0 12px; height:28px; font:600 13px/1 inherit; cursor:pointer;
+  filter:none !important; transition:color .15s var(--ease) }
+.modeseg button:hover { color:var(--fg) }
+.modeseg button:active { transform:scale(.97) }
+.modeseg button.on { color:var(--fg); font-weight:600 }
+.modeseg.deep { box-shadow:inset 0 0 0 1px rgba(0,122,255,.35), inset 0 1px 0 var(--edge-soft), 0 0 0 3px var(--accent-glow) }
+
+/* 指示块配色：亮=白玻璃 / 暗=浅灰玻璃 */
+:root { --navind:#ffffff }
+:root[data-theme="dark"] { --navind:rgba(255,255,255,.16) }
+
+@media (prefers-reduced-motion: reduce){
+  .nav.ready .nav-ind, .mode-ind, .nav a, .modeseg button { transition:none !important }
+}
+@media (max-width:520px){
+  .nav a { padding:0 9px; font-size:12px } .nav a i { display:none }
+  .modeseg button { padding:0 9px; font-size:12px }
+}
+
+/* ══════════ F-14 移动端精修（终版覆盖：44px 触控 / 表格横滚 / 导航收纳） ══════════ */
+@media (max-width:640px){
+  .hbar .nav{height:auto;padding:5px 6px;gap:2px}
+  .hbar .nav a{height:44px;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:12.5px}
+  .hbar a.logo{width:44px;height:44px;border-radius:12px}
+  .hbar #theme,.hbar .iconbtn{width:44px;height:44px}
+  .hbar .nav-actions button,.hbar .nav-actions a{height:44px;min-width:44px;display:inline-flex;align-items:center}
+  .chip,.linkbtn,.mini,.ghost,.pg,#hist,button{min-height:44px}
+  .pg{min-width:44px}
+  .linkbtn{display:inline-flex;align-items:center;min-width:44px;justify-content:center}
+  .scrollbox{overflow-x:auto !important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .scrollbox table{min-width:max-content}
+  .field input,.field select,.card input,.card select,.pwdrow input{min-height:44px}
+  .etools a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+  .field>label{font-size:13px;height:auto;line-height:1.5;margin-bottom:4px}
+}
+@media (max-width:520px){
+  .hbar a.brand{display:none}
+  .hbar .nav-actions{display:none}   /* 390：只保留导航 + 主题键，杜绝溢出 */
+  .hbar .status{display:none}
+  .hbar .nav a{padding:0 8px;font-size:12px}
+}
+
+/* ══════════ F-15 元素规格统一（同语义控件同规格） ══════════ */
+/* 1) 顶栏状态/身份徽标：统一 30px 高、全圆角、12.5px */
+.hbar .pill, header .pill {
+  height: 30px; border-radius: 999px; font-size: 12.5px; line-height: 1;
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 12px;
+  box-shadow: inset 0 0 0 1px var(--hairline, rgba(0,0,0,.08));
+  white-space: nowrap;
+}
+/* 2) 卡片内徽标/标签：全圆角（原先 admin 表格内是 0 圆角直角，突兀） */
+.card .pill, td .pill, .tag, .rolepill, .scenechip, .sevpill, .sev-pill, .sev {
+  border-radius: 999px;
+}
+.card .pill, td .pill { height: auto; padding: 2px 9px; font-size: 12px; display: inline-flex; align-items: center; }
+/* 3) 次级按钮：统一 30px 高、12.5px、全圆角 */
+button.mini, .mini, .ghost.mini { height: 30px; padding: 0 12px; font-size: 12.5px; border-radius: 999px; }
+button.pg, .pg { height: 30px; min-width: 30px; padding: 0 8px; font-size: 12.5px; border-radius: 999px; }
+/* 4) 常规按钮：统一 36px 高、13px */
+button.ghost:not(.mini), .ghost:not(.mini) { height: 38px; font-size: 13px; border-radius: 999px; }
+/* 5) 表单控件：统一 40px 高 */
+input[type="text"], input[type="password"], input[type="number"], input[type="search"],
+input:not([type]), select, textarea.mini {
+  height: 40px; border-radius: 12px; font-size: 14px;
+}
+textarea { height: auto; }
+/* 6) 圆角层级：卡 20 / 控件 12 / 胶囊 999 —— 消除 0 / 9 / 16 的混用 */
+button.iconbtn { border-radius: 50%; }
+
+/* F-15：641-900 中间断点顶栏收纳（避免 #theme 溢出） */
+@media (max-width:900px){
+  .hbar #who { display:none }
+  .hbar .pill:has(#modelTxt), .hbar #lstate { display:none }
+}
+/* ══════════ F-17 SkillHub 视觉系统（settings） ══════════ */
+:root, :root[data-theme="light"]{
+  --bg:#ffffff; --fg:#1c1c1e; --dim:#6b6b70; --faint:#9a9aa0;
+  --block:#f5f5f5; --block-2:#efefef; --sheet:#ffffff;
+  --line:#ececec; --line-2:#dcdcde;
+  --pill:#1c1c1e; --pill-fg:#ffffff;
+  --accent:#1c1c1e; --accent-2:#1c1c1e; --accent-soft:rgba(28,28,30,.06); --accent-glow:rgba(0,0,0,.08);
+  --hi:#1c1c1e; --mid:#6b6b70; --lo:#c7c7cd; --ok:#1c1c1e;
+  --hi-soft:rgba(28,28,30,.06); --mid-soft:rgba(107,107,112,.10);
+  --glass-1:#f5f5f5; --glass-2:#ffffff; --glass-3:#efefef; --glass-field:#ffffff;
+  --hairline:#ececec; --edge:#ffffff; --edge-soft:#ffffff;
+  --shadow:0 1px 2px rgba(16,16,18,.04);
+  --font:"Plus Jakarta Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+}
+:root[data-theme="dark"], html[data-theme="dark"]{
+  --bg:#0a0a0a; --fg:#f4f4f5; --dim:#a1a1a6; --faint:#6e6e73;
+  --block:#171717; --block-2:#1e1e1e; --sheet:#1f1f1f;
+  --line:#2a2a2c; --line-2:#343436;
+  --pill:#f4f4f5; --pill-fg:#0a0a0a;
+  --accent:#f4f4f5; --accent-2:#f4f4f5; --accent-soft:rgba(255,255,255,.08); --accent-glow:rgba(255,255,255,.1);
+  --hi:#f4f4f5; --mid:#a1a1a6; --lo:#4a4a4e; --ok:#f4f4f5;
+  --hi-soft:rgba(255,255,255,.1); --mid-soft:rgba(255,255,255,.06);
+  --glass-1:#171717; --glass-2:#1f1f1f; --glass-3:#1e1e1e; --glass-field:#1f1f1f;
+  --hairline:#2a2a2c; --edge:#2a2a2c; --edge-soft:#2a2a2c;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
+
+/* 导航 */
+header{position:sticky;top:0;z-index:40;width:100%;max-width:none;margin:0;padding:0;
+  min-height:64px;height:64px;border-radius:0;background:var(--bg);
+  border-bottom:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hbar{max-width:1200px;margin:0 auto;min-height:64px;height:64px;padding:0 24px;gap:20px}
+a.logo{width:28px;height:28px;border-radius:9px;background:var(--pill);color:var(--pill-fg);box-shadow:none;font-size:14px;font-weight:700}
+a.brand{color:var(--fg);font-size:15px;font-weight:600;letter-spacing:-.01em}
+a.brand small{display:none}
+.nav{height:auto;padding:0;gap:2px;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav-ind{display:none}
+.nav a{height:34px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--dim)}
+.nav a i{display:none}
+.nav a:hover{background:var(--block);color:var(--fg)}
+.nav a.on{background:transparent;color:var(--fg);font-weight:600}
+.hbar .pill{height:30px;padding:0 12px;border-radius:999px;background:var(--block);color:var(--dim);box-shadow:none;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.hbar #who{height:40px;padding:0 16px;border-radius:999px;background:var(--pill);color:var(--pill-fg);font-size:13px;font-weight:600}
+#theme{width:40px;height:40px;border-radius:50%;background:transparent;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line-2)}
+#theme:hover{background:var(--block);color:var(--fg)}
+.hbar .nav-actions button,.hbar .nav-actions a{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);
+  background:transparent;color:var(--dim);font-size:13px;box-shadow:none}
+
+/* 主体 */
+main{max-width:1200px;margin:0 auto;padding:40px 24px 96px;display:block;width:100%}
+.card{background:var(--block);border:0;border-radius:24px;box-shadow:none;padding:20px;margin-bottom:16px;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.card::before{display:none}
+.card>b{display:block;font-size:14px;font-weight:600;margin:0 0 12px;color:var(--fg)}
+.card-hd{margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-hd h2{font-size:15px;font-weight:600;margin:0}
+.card-hd .sub{display:none}          /* 去刻意注释 */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.row{gap:10px}
+.row + .row{margin-top:10px}
+
+/* 表单 */
+input,select,textarea{background:var(--sheet);border:1px solid var(--line-2);border-radius:10px;height:40px;
+  padding:0 12px;font-family:var(--font);font-size:14px;color:var(--fg);box-shadow:none}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--fg)}
+input::placeholder{color:var(--faint)}
+#submit,.primary{height:40px;padding:0 18px;border:0;border-radius:999px;background:var(--pill);color:var(--pill-fg);
+  font-size:13.5px;font-weight:600;box-shadow:none}
+#submit:hover,.primary:hover{opacity:.9}
+.ghost,.mini{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;
+  color:var(--dim);font-size:12.5px;box-shadow:none}
+.ghost:hover,.mini:hover{background:var(--block);color:var(--fg)}
+.mini.danger{color:var(--fg)}
+.pager button,.pg{height:34px;min-width:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line-2);
+  background:transparent;color:var(--dim);font-size:12.5px}
+.pg.on{background:var(--pill);border-color:var(--pill);color:var(--pill-fg)}
+
+/* 表格 */
+.scrollbox{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:4px 8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:12px;font-weight:600;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;background:transparent}
+td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--fg)}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--block)}
+.sev{background:var(--block-2);color:var(--dim);border-radius:999px;font-size:11.5px;padding:1px 9px;box-shadow:none}
+.hint{color:var(--dim);font-size:12.5px}
+.pill{border-radius:999px}
+
+@media (max-width:640px){
+  main{padding:24px 16px 64px}
+  header{height:58px;min-height:58px}
+  .hbar{height:58px;padding:0 16px}
+  .card{border-radius:18px;padding:14px}
+  .sheet{padding:12px}
+  .row{flex-wrap:wrap}
+  .row > input,.row > select{min-width:100%!important;flex:1 1 100%!important}
+  #submit,.ghost,.mini{height:44px}
+  .pager button,.pg{height:40px;min-width:40px}
+  .scrollbox{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .scrollbox table{min-width:max-content}
+}
+
+/* settings 专属：列容器即灰区块 */
+.annot,.infobox{display:none!important}
+.split{background:var(--block);border-radius:24px;padding:20px;gap:16px;display:grid;align-items:start}
+.split .col{gap:16px}
+.split .card{background:var(--sheet);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:0}
+#acccard{background:var(--block);border-radius:24px;padding:20px}
+#acccard .group,#acccard .scrollbox,#acccard .statlist{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+#acccard #create{margin-bottom:14px}
+.statlist{list-style:none;margin:0;padding:14px 16px;display:grid;gap:10px}
+.statlist li{display:flex;justify-content:space-between;font-size:13.5px}
+.statlist li b{font-weight:500;color:var(--dim);font-size:12.5px}
+.statlist li span{font-weight:600}
+.group-hd b{font-size:12px;color:var(--dim);letter-spacing:.02em;text-transform:none}
+.field>label{font-size:13px;color:var(--dim);font-weight:500;height:auto;line-height:1.4;margin-bottom:6px}
+.field .hint{font-size:12px}
+#lmodelChips button{height:30px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--dim);font-size:12px}
+.rolepill,.scenechip{background:var(--block-2);color:var(--dim);border:0;font-size:11.5px}
+.pwdrow input{height:34px}
+
+/* ══════════ F-18 去卡片化（A：纯白 / 纯黑 + 1px 分隔线） ══════════ */
+:root, :root[data-theme="light"]{
+  --block:transparent; --sheet:transparent; --block-2:rgba(0,0,0,.035);
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.12);
+  --hairline:rgba(0,0,0,.08);
+  --shadow:none;
+}
+:root[data-theme="dark"], html[data-theme="dark"]{
+  --block:transparent; --sheet:transparent; --block-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --hairline:rgba(255,255,255,.08);
+  --shadow:none;
+}
+/* 1) 去掉所有卡片底板 */
+.card,.sheet,.split,.group,.stat,.chartwrap,.bars,.scrollbox,#article,#rankcard,#acccard,.hub{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.card:hover,.f:hover{background:transparent!important}
+.card{padding:0!important;margin:0 0 44px!important}
+.card>b,.card-hd{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.02em;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card-hd h2{font-size:13px!important;font-weight:600!important;color:var(--dim)!important;letter-spacing:.02em}
+
+/* 2) 分区标题（小标签）+ 分隔线 */
+.sec-hd{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding-bottom:10px;
+  border-bottom:1px solid var(--line)}
+.sec-hd b{font-size:13px;font-weight:600;color:var(--dim);letter-spacing:.02em}
+
+/* 3) 输入框：细边框，聚焦才加深 */
+input,select,textarea{background:transparent!important;border:1px solid var(--line-2)!important;
+  border-radius:12px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{border-color:var(--fg)!important;
+  box-shadow:0 0 0 3px rgba(0,0,0,.05)!important;outline:none!important}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{
+  box-shadow:0 0 0 3px rgba(255,255,255,.08)!important}
+
+/* 4) 表格：裸排 + 粘性表头 */
+.scrollbox{overflow:auto;max-height:none;padding:0!important}
+table{border-collapse:collapse;width:100%}
+thead th{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)!important}
+tbody td{border-bottom:1px solid var(--line)!important}
+tbody tr:hover{background:rgba(0,0,0,.03)}
+html[data-theme="dark"] tbody tr:hover{background:rgba(255,255,255,.04)}
+
+/* 5) 移动端：行式内容热区 ≥44px */
+@media (max-width:640px){
+  .card{margin-bottom:32px!important}
+  .acts .act,.racts .act{height:44px;min-width:64px}
+  .f .acts,.f .racts{margin-top:6px}
+}
+
+/* settings 专属 */
+main{max-width:1120px;padding:40px 24px 88px}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 56px;padding:0!important}
+.split .col{gap:0}
+.split .card,.card#acccard{margin:0 0 44px!important}
+.card-hd{margin-bottom:16px}
+.group{padding:0!important;margin:0 0 20px}
+#acccard .group,#acccard .scrollbox{margin-top:0}
+#acccard #create{padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+
+[hidden]{display:none!important}
+
+/* F-18c settings 残留容器清理 */
+.statlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.statlist li{background:transparent!important;border:0!important;border-radius:0!important;padding:6px 0!important;box-shadow:none!important}
+.statlist b{letter-spacing:0;font-size:12px}
+.warnbox,#authnote{background:transparent!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;color:var(--fg)!important;padding:12px 14px!important}
+tbody tr:hover td{background:transparent!important}
+tbody tr:hover td:first-child{box-shadow:none!important}
+tbody tr.me td{background:transparent!important}
+.group-hd{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.field>label{font-weight:500}
+
+/* F-18d 按钮：黑胶囊唯一 CTA，暗色反白且文字跟随 */
+.primary,#submit,.go{background:var(--pill)!important;color:var(--pill-fg)!important;border:0!important;
+  border-radius:999px!important;box-shadow:none!important}
+.primary:hover,#submit:hover,.go:hover{opacity:.9;background:var(--pill)!important;color:var(--pill-fg)!important}
+
+/* ══════════ F-18 MUI 基准（近白底 + 顶部光晕 + 悬浮胶囊导航 + 黑 r8） ══════════ */
+:root, :root[data-theme="light"]{
+  --bg:#fcfcfc;
+  --accent-blue:#0066ff;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --hairline:rgba(0,0,0,.08);
+  --nav-bg:rgba(255,255,255,.72); --nav-edge:rgba(0,0,0,.06); --nav-shadow:0 6px 24px rgba(0,0,0,.06);
+  --sev-hi:#e5484d; --sev-mid:#f5a524; --sev-lo:#0066ff;
+}
+:root[data-theme="dark"], html[data-theme="dark"]{
+  --bg:#0a0a0a;
+  --accent-blue:#4d94ff;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16); --hairline:rgba(255,255,255,.08);
+  --nav-bg:rgba(22,22,24,.7); --nav-edge:rgba(255,255,255,.08); --nav-shadow:0 6px 24px rgba(0,0,0,.5);
+  --sev-hi:#ff6b6b; --sev-mid:#e0b34d; --sev-lo:#4d94ff;
+}
+body{background:var(--bg)!important}
+/* 顶部单色淡光晕（克制） */
+body::before{
+  content:"";position:fixed;inset:0 0 auto 0;height:520px;z-index:0;pointer-events:none;
+  background:radial-gradient(680px 340px at 50% -60px, rgba(232,240,254,.95), rgba(252,252,252,0) 72%);
+}
+html[data-theme="dark"] body::before{
+  background:radial-gradient(680px 340px at 50% -60px, rgba(64,104,196,.16), rgba(10,10,10,0) 72%);
+}
+main,header{position:relative;z-index:1}
+
+/* 悬浮胶囊导航 */
+header{
+  position:sticky!important;top:14px!important;left:0;right:0;z-index:40;
+  width:min(1120px,calc(100% - 32px))!important;max-width:1120px!important;
+  height:60px!important;min-height:60px!important;margin:0 auto!important;padding:0 10px!important;
+  border:1px solid var(--nav-edge)!important;border-radius:16px!important;
+  background:var(--nav-bg)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;
+  box-shadow:var(--nav-shadow)!important;
+}
+.hbar{height:60px!important;min-height:60px!important;padding:0 8px!important;gap:16px!important}
+.nav a{height:36px;padding:0 12px;border-radius:9px}
+.nav a.on{background:rgba(0,0,0,.05);color:var(--fg);font-weight:600}
+html[data-theme="dark"] .nav a.on{background:rgba(255,255,255,.1)}
+.hbar .pill{background:transparent;border:1px solid var(--line)!important;height:30px}
+.hbar #who{background:var(--pill)!important;border:0!important}
+
+/* 主 CTA：黑 r8（非胶囊） */
+.go,.primary,#submit{
+  border-radius:8px!important;
+  background:var(--pill)!important;color:var(--pill-fg)!important;
+  font-weight:600;box-shadow:none!important;
+}
+
+/* 严重度语义色点（仅点，徽标仍黑白灰） */
+.f.s-high .sev,.sev.high,.dot.high{background:var(--sev-hi)!important}
+.f.s-mid .sev,.sev.mid,.dot.mid{background:var(--sev-mid)!important}
+.f.s-low .sev,.sev.low,.dot.low{background:var(--sev-lo)!important}
+.sev-pill.high{background:rgba(229,72,77,.12);color:var(--sev-hi)}
+.sev-pill.mid{background:rgba(245,165,36,.14);color:#9a6a00}
+.sev-pill.low{background:rgba(0,102,255,.1);color:var(--sev-lo)}
+
+/* Hero（仅工作台） */
+.hero{text-align:center;max-width:820px;margin:0 auto;padding:56px 16px 40px}
+.hero h1{margin:0;font-size:56px;line-height:1.1;font-weight:600;letter-spacing:-.035em;color:var(--fg)}
+.hero h1 em{font-style:normal;color:var(--accent-blue)}
+.hero p{margin:16px 0 0;font-size:17px;color:var(--dim);letter-spacing:-.005em}
+@media (max-width:640px){
+  .hero{padding:36px 12px 28px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:15px;margin-top:12px}
+  header{top:8px!important;width:calc(100% - 20px)!important;height:56px!important;min-height:56px!important}
+  .hbar{height:56px!important;min-height:56px!important}
+}
+
+main{max-width:1000px;margin:0 auto;padding:32px 24px 96px}
+.split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 56px}
+.card-hd h2{font-size:15px!important;font-weight:600!important;color:var(--fg)!important;letter-spacing:-.01em!important}
+.card-hd{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.primary,#submit{border-radius:8px!important}
+.warnbox,#authnote{border-radius:10px!important}
+
+/* F-18.1 去文字：隐藏动态写入的说明行（JS 仍可写，仅不显示） */
+#llmnote{display:none!important}
+
+/* F-18.2 导航内层同值 */
+.nav{border-radius:16px}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <a class="logo" href="/" title="审校台 · 工作台">👁</a>
+  <a class="brand" href="/">审校台<small>ReviewStudio</small></a>
+  <nav class="nav" aria-label="主导航"><span class="nav-ind" aria-hidden="true"></span><a href="/"><i>🏠</i>工作台</a><a href="/dashboard.html"><i>📊</i>看板</a><a href="/admin.html"><i>📚</i>知识库</a><a href="/settings.html" class="on" aria-current="page"><i>⚙</i>设置</a></nav>
+  <span class="spacer"></span>
+  <span class="pill" id="who"></span>
+  <button class="iconbtn" id="theme" title="切换明暗主题">◐</button>
+</div></header>
+<main>
+  <div class="split">
+    <div class="col">
+      <div class="card">
+        <div class="card-hd">
+          <h2>模型服务</h2>
+          <span class="sub">保存即写盘并热更新，无需重启</span>
+          <span class="spacer"></span>
+          <span class="pill" id="lstate"><span class="dot idle"></span><span id="lsttxt">加载中…</span></span>
+        </div>
+        <div id="llmform">
+          <div class="group">
+            <div class="group-hd"><b>快捷导入</b><span class="line"></span>
+              <span class="hint annot">支持 new-api 渠道连接 JSON（_type / key / url）</span></div>
+            <div class="row">
+              <button class="ghost mini" id="lbtnPaste">📋 从连接配置导入</button>
+              <span class="hint" id="llmnote">API Key 仅显示掩码，永不明文回传</span>
+            </div>
+            <div id="lpasteBox" style="display:none">
+              <div class="field" style="margin-top:10px">
+                <label for="lpaste">连接配置 JSON</label>
+                <textarea id="lpaste" spellcheck="false"
+                  placeholder='{"_type":"newapi_channel_conn","key":"sk-...","url":"https://网关域名"}'></textarea>
+              </div>
+              <div class="row" style="margin-top:8px">
+                <button class="ghost mini" id="lbtnParse">解析并填充</button>
+                <span class="hint annot">只填入输入框，确认无误后点「保存」</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-hd"><b>连接配置</b><span class="line"></span></div>
+            <div class="grid2 a">
+              <div class="field">
+                <label for="lpre">Base URL 预设</label>
+                <select id="lpre" aria-label="Base URL 预设">
+                  <option value="">自定义 / 当前配置</option>
+                  <option value="https://api.deepseek.com/v1">DeepSeek · api.deepseek.com/v1</option>
+                  <option value="https://ark.cn-beijing.volces.com/api/v3">方舟 · ark.cn-beijing.volces.com</option>
+                  <option value="https://网关域名/v1">new-api 网关 · 模板</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="lbase">Base URL</label>
+                <input id="lbase" placeholder="https://…/v1" autocomplete="off">
+              </div>
+            </div>
+            <div class="hint" style="margin-top:6px">需包含 /v1（如 https://网关域名/v1）</div>
+            <div class="grid3" style="margin-top:10px">
+              <div class="field">
+                <label for="lmodel">模型名</label>
+                <input id="lmodel" list="lmodelList" placeholder="如 Qwen3.8-Flash" autocomplete="off">
+                <datalist id="lmodelList"></datalist>
+              </div>
+              <div class="field">
+                <label for="ltimeout">超时（秒，1-600）</label>
+                <input id="ltimeout" type="number" min="1" max="600" placeholder="120" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="lkey">API Key（留空不改）</label>
+                <input id="lkey" type="password" placeholder="未配置" autocomplete="off">
+              </div>
+            </div>
+            <div id="lmodelChips"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-hd"><b>模型发现与建议</b><span class="line"></span></div>
+            <div class="row">
+              <button class="ghost mini" id="lbtnModels">📡 获取模型列表</button>
+              <span class="hint annot">获取后可点选下方 chips 或下拉选择，也可手输任意名</span>
+            </div>
+            <div class="infobox">💡 审校建议选择 Flash 类快速模型；推理模型（如 DeepSeek-V4.1-Flash-1017 TokenPlan）思考时间长，长文稿易触发网关超时。</div>
+          </div>
+
+          <div class="actions">
+            <span class="hint" id="lmsg" role="status" aria-live="polite"></span>
+            <span class="spacer"></span>
+            <button class="ghost mini" id="lclear" title="清除 UI 配置的 Key，回落到部署默认（env / key 文件）">清除 Key</button>
+            <button class="ghost" id="ltest">测试连接</button>
+            <button class="primary" id="lsave">保存</button>
+          </div>
+          <p class="hint" id="visionhint" style="margin:10px 0 0">图片审校需要模型支持视觉输入（vision）；文本模型仅支持文字审校</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="card-hd">
+          <h2>服务状态</h2>
+          <span class="spacer"></span>
+          <button class="ghost mini" id="reh">↻ 复查</button>
+        </div>
+        <ul class="statlist" id="health"><li><b>连接中…</b><span>—</span></li></ul>
+        <div class="hint" id="hmsg" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h2>外观</h2><span class="sub">与全站共用偏好</span></div>
+        <div class="seg">
+          <button data-t="light">☀ 浅色</button>
+          <button data-t="dark">🌙 深色</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h2>访问控制</h2><span class="sub">登录鉴权开关</span></div>
+        <div id="authform">
+          <div class="switchrow">
+            <div class="txt"><b>登录鉴权</b><span>关闭后进入免登录（匿名开放）模式</span></div>
+            <button class="ghost mini" id="authtoggle">读取中…</button>
+          </div>
+          <div class="hint" id="authmsg" role="status" aria-live="polite" style="margin-top:8px"></div>
+        </div>
+        <div class="warnbox" id="authnote">⚠ 开启免登录后任何人无需账号即可使用并拥有管理权限，公网部署请务必关闭。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="acccard">
+    <div class="card-hd">
+      <h2>账号管理</h2>
+      <span class="sub" id="accnote">新建账号、重置密码、角色调整与删除（操作走管理员接口并记入审计日志）</span>
+      <span class="spacer"></span>
+      <span class="hint" id="count"></span>
+    </div>
+    <div class="group" id="create">
+      <div class="grid3">
+        <div class="field">
+          <label for="nu">用户名</label>
+          <input id="nu" placeholder="2-24 位，字母/数字/下划线/中文" aria-label="新用户名">
+        </div>
+        <div class="field">
+          <label for="np">密码</label>
+          <input id="np" type="password" placeholder="≥8 位，含字母和数字" aria-label="新密码">
+        </div>
+        <div class="field">
+          <label for="nrole">角色</label>
+          <select id="nrole" aria-label="角色"><option value="user">user</option><option value="admin">admin</option></select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="nadd">＋ 新建账号</button>
+        <span class="hint annot">操作走管理员接口并记入审计日志</span>
+      </div>
+    </div>
+    <div class="scrollbox" style="margin-top:12px">
+      <table>
+        <thead><tr><th>用户</th><th>角色</th><th>创建时间</th><th>活跃会话</th><th style="text-align:right">操作</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="msg" class="msg" role="status" aria-live="polite" style="margin-top:8px"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const TOKEN_KEY = 'rs_token';   /* 契约键，不改名 */
+const THEME_KEY = 'rs_theme';   /* 契约键，不改名 */
+const esc = t => String(t == null ? '' : t)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const H = () => ({'Content-Type':'application/json','X-Review-Token': localStorage.getItem(TOKEN_KEY) || ''});
+function guard401(d){   /* 401 统一处理：清 token 回工作台登录（F-04） */
+  if (d && d.error && d.error.indexOf('需要登录') >= 0) {
+    localStorage.removeItem(TOKEN_KEY); location.href = '/';
+    return true;
+  }
+  return false;
+}
+let meUser = null;
+
+/* ── 主题 ── */
+/* F-17.1：加载时只读应用，仅用户切换时写 rs_theme */
+const applyTheme = t => {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+};
+const setTheme = t => { applyTheme(t); localStorage.setItem(THEME_KEY, t); };
+applyTheme(localStorage.getItem(THEME_KEY) ||
+  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('theme').onclick = () =>
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+document.querySelectorAll('button[data-t]').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+
+function setMsg(ok, text){
+  $('msg').innerHTML = ok ? `<span class="ok">${esc(text)}</span>`
+                          : `<span class="bad">${esc(text)}</span>`;
+}
+
+/* ── 卡① 服务状态 ── */
+async function loadHealth(){
+  try {
+    const d = await (await fetch('/api/health')).json();
+    const conn = d.llm_ready
+      ? '<span class="dot on" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>模型服务已连接'
+      : '<span class="dot idle" style="display:inline-block;vertical-align:middle;margin-right:6px"></span>模型服务未连接';
+    const scenes = (d.scenarios || []).map(s => `<span class="scenechip">${esc(s)}</span>`).join('') || '—';
+    $('health').innerHTML = `
+      <li><b>模型连接</b><span>${conn}${d.model ? ' · ' + esc(d.model) : ''}</span></li>
+      <li><b>服务版本</b><span>${esc(d.name || '?')} v${esc(d.version || '?')}</span></li>
+      <li><b>规则数量</b><span>${d.rules != null ? d.rules + ' 条' : '—'}</span></li>
+      <li><b>审校场景</b><span>${scenes}</span></li>`;
+    $('hmsg').textContent = '';
+  } catch (ex) { $('hmsg').textContent = '状态获取失败: ' + ex.message; }
+}
+$('reh').onclick = loadHealth;
+
+/* ── 模型服务卡（B-02 契约：GET/POST /api/admin/config）── */
+const LLM_PRESETS = [
+  { name: 'DeepSeek', url: 'https://api.deepseek.com/v1' },
+  { name: '方舟', url: 'https://ark.cn-beijing.volces.com/api/v3' },
+  { name: 'new-api 网关', url: 'https://网关域名/v1' },
+];
+/* F-07.1：从连接配置导入（newapi_channel_conn JSON → 解析填充，url 自动补 /v1） */
+$('lbtnPaste').onclick = () => {
+  const b = $('lpasteBox');
+  b.style.display = b.style.display === 'none' ? '' : 'none';
+};
+$('lbtnParse').onclick = () => {
+  let d;
+  try { d = JSON.parse($('lpaste').value.trim()); }
+  catch (ex) { return setLLM('连接配置解析失败：不是有效的 JSON', false); }
+  if (!d || typeof d !== 'object' || !d.url || !d.key)
+    return setLLM('连接配置缺少 url 或 key 字段（应为 new-api 渠道连接 JSON）', false);
+  let url = String(d.url).trim();
+  let tip = '';
+  if (!/\/v1\/?$/i.test(url)) { url = url.replace(/\/+$/, '') + '/v1'; tip = '已自动补全 /v1；'; }
+  $('lbase').value = url;
+  const hit = LLM_PRESETS.find(p => p.url === url);
+  $('lpre').value = hit ? hit.url : '';
+  $('lkey').value = String(d.key);
+  setLLM(tip + '已填充 Base URL 与 API Key——请确认后点「保存」', true);
+};
+/* F-07.4：模型列表点选 chips（datalist 保留双通道） */
+function renderModelChips(models){
+  $('lmodelChips').innerHTML = (models || []).map(m =>
+    `<button class="ghost mini" data-m="${esc(m)}" style="margin:2px">${esc(m)}</button>`).join('');
+}
+$('lmodelChips').onclick = e => {
+  const b = e.target.closest('button[data-m]');
+  if (!b) return;
+  $('lmodel').value = b.dataset.m;
+  setLLM('已选择模型 ' + b.dataset.m + '，记得点「保存」生效', true);
+};
+function setLLM(text, ok){ $('lmsg').innerHTML = ok ? `<span class="ok">${esc(text)}</span>` : `<span class="bad">${esc(text)}</span>`; }
+function renderLLMState(ready){
+  $('lstate').innerHTML = `<span class="dot ${ready ? 'on' : 'idle'}"></span><span>${ready ? '已连接' : '未连接'}</span>`;
+}
+function renderLLM(d){
+  renderLLMState(!!d.llm_ready);
+  $('lbase').value = d.llm_base_url || '';
+  $('lmodel').value = d.llm_model || '';
+  $('ltimeout').value = d.llm_timeout != null ? d.llm_timeout : 120;   /* B-04：超时回显（默认 120） */
+  $('lkey').value = '';
+  $('lkey').placeholder = d.llm_key_masked
+    ? `已配置（${d.llm_key_masked}）· 留空 = 不修改`
+    : '未配置（输入新 Key）';
+  const hit = LLM_PRESETS.find(p => p.url === (d.llm_base_url || ''));
+  $('lpre').value = hit ? hit.url : '';
+}
+function renderAuth(rl){
+  $('authtoggle').textContent = rl ? '🔒 需登录（当前开启）' : '🔓 免登录模式（当前关闭）';
+  $('authtoggle').dataset.rl = rl ? '1' : '0';
+}
+async function loadLLM(){
+  try {
+    const r = await fetch('/api/admin/config', {headers:H()});
+    const d = await r.json();
+    if (guard401(d)) return;
+    if (d.error) {   /* 非 admin（403）或异常：隐藏表单，显示原因 */
+      $('llmform').style.display = 'none';
+      $('authform').style.display = 'none';
+      $('llmnote').classList.add('bad');
+      $('llmnote').textContent = d.error + '；如需调整模型服务请联系管理员。';
+      return;
+    }
+    $('llmform').style.display = '';
+    $('authform').style.display = '';
+    $('llmnote').classList.remove('bad');
+    $('llmnote').textContent = '保存后立即写盘并热更新生效；API Key 仅显示掩码，永不明文回传。';
+    renderLLM(d);
+    if (d.require_login !== undefined) renderAuth(d.require_login);   /* B-03：登录开关现状 */
+  } catch (ex) { setLLM('配置加载失败: ' + ex.message, false); }
+}
+$('authtoggle').onclick = async () => {   /* B-03：切换 require_login，响应含即时 auth_required */
+  const next = $('authtoggle').dataset.rl !== '1';   /* 当前开启→切关；当前关闭→切开 */
+  try {
+    const d = await (await fetch('/api/admin/config', {method:'POST', headers:H(),
+      body: JSON.stringify({require_login: next})})).json();
+    if (d.error) { $('authmsg').innerHTML = `<span class="bad">${esc(d.error)}</span>`; return; }
+    renderAuth(d.require_login);
+    const me = await (await fetch('/api/me', {headers:H()})).json();   /* 切换后按真实鉴权状态刷新身份徽标 */
+    setWho(me);
+    $('authmsg').innerHTML = next
+      ? '<span class="ok">已开启登录鉴权</span>'
+      : '<span class="bad">已开启免登录模式——任何人无需账号即可使用并拥有管理权限，请勿在公网部署下保持此状态</span>';
+  } catch (ex) { $('authmsg').innerHTML = `<span class="bad">切换失败: ${esc(ex.message)}</span>`; }
+};
+$('lpre').onchange = () => {
+  const p = LLM_PRESETS.find(x => x.url === $('lpre').value);
+  if (p) $('lbase').value = p.url;
+};
+$('lsave').onclick = async () => {
+  const body = {};
+  if ($('lbase').value.trim()) body.llm_base_url = $('lbase').value.trim();
+  if ($('lmodel').value.trim()) body.llm_model = $('lmodel').value.trim();
+  if ($('lkey').value) body.llm_api_key = $('lkey').value;
+  const t = parseInt($('ltimeout').value, 10);   /* B-04：超时随保存一起提交（1-600，非法值后端 400 中文） */
+  if (isFinite(t) && t >= 1 && t <= 600) body.llm_timeout = t;
+  if (!Object.keys(body).length) return setLLM('请至少填写一项变更（Key 留空表示不修改）', false);
+  try {
+    const d = await (await fetch('/api/admin/config', {method:'POST', headers:H(),
+      body: JSON.stringify(body)})).json();
+    if (d.error) return setLLM(d.error, false);
+    renderLLMState(!!d.llm_ready);
+    $('lkey').value = '';
+    $('lkey').placeholder = d.llm_key_masked ? `已配置（${d.llm_key_masked}）· 留空 = 不修改` : '未配置（输入新 Key）';
+    setLLM('已保存，服务已热更新', true);
+    loadHealth();
+  } catch (ex) { setLLM('保存失败: ' + ex.message, false); }
+};
+$('lbtnModels').onclick = async () => {   /* B-04：模型发现（当前配置调网关 /models） */
+  setLLM('正在获取模型列表…', true);
+  try {
+    const r = await fetch('/api/admin/models', {headers:H()});
+    const d = await r.json();
+    if (d.error) { renderModelChips([]); return setLLM(d.error + '（可手动输入模型名）', false); }
+    $('lmodelList').innerHTML = (d.models || []).map(m => `<option value="${esc(m)}">`).join('');
+    renderModelChips(d.models);
+    setLLM(`已获取 ${(d.models || []).length} 个模型——点选下方 chips 或下拉选择，也可手输任意名`, true);
+  } catch (ex) { setLLM('获取失败: ' + ex.message + '（可手动输入模型名）', false); }
+};
+$('lclear').onclick = async () => {
+  if (!confirm('确认清除 UI 配置的 API Key？将回落到部署默认（env / key 文件）。')) return;
+  try {
+    const d = await (await fetch('/api/admin/config', {method:'POST', headers:H(),
+      body: JSON.stringify({llm_api_key: ''})})).json();
+    if (d.error) return setLLM(d.error, false);
+    renderLLMState(!!d.llm_ready);
+    $('lkey').placeholder = d.llm_key_masked ? `已配置（${d.llm_key_masked}）· 留空 = 不修改` : '未配置（输入新 Key）';
+    setLLM('已清除 Key，回落到部署默认', true);
+    loadHealth();
+  } catch (ex) { setLLM('清除失败: ' + ex.message, false); }
+};
+$('ltest').onclick = async () => {   /* B-06：真实测试连接（POST /api/admin/llm_test，ok:false 为业务结果非 HTTP 错误） */
+  setLLM('测试中…', true);
+  try {
+    const body = {};
+    const m = $('lmodel').value.trim();
+    if (m) body.model = m;   /* 缺省用当前配置 llm_model；输入框有值则测所见模型 */
+    const d = await (await fetch('/api/admin/llm_test', {method:'POST', headers:H(),
+      body: JSON.stringify(body)})).json();
+    if (d.ok) {
+      $('lmsg').innerHTML = `<span class="ok">✓ 连接成功 · 模型 ${esc(d.model)} · 延迟 ${esc(d.latency_ms)}ms</span>` +
+        (d.reply_sample ? ` <span class="hint">回复样本：${esc(d.reply_sample)}</span>` : '');
+    } else {
+      $('lmsg').innerHTML = `<span class="bad">✗ ${esc(d.error || '连接失败')}</span>`;
+    }
+    renderLLMState(!!d.ok);   /* 徽标随测试结果联动 */
+    loadHealth();
+  } catch (ex) { setLLM('测试失败: ' + ex.message, false); }
+};
+
+/* ── 卡② 账号管理（B-01 契约）── */
+function setWho(d){
+  if (d && (d.auth_required === false || d.user === 'anonymous')) { $('who').textContent = '🔓 匿名模式'; return; }   /* B-03 匿名判定（me 匿名响应无 auth_required 键） */
+  $('who').textContent = d && d.user ? '👤 ' + d.user + (d.role === 'admin' ? ' ·管理员' : '') : '';
+}
+async function loadUsers(){
+  let d;
+  try { d = await (await fetch('/api/admin/users', {headers:H()})).json(); }
+  catch (ex) { return setMsg(false, '加载失败: ' + ex.message); }
+  if (d.error) {
+    if (guard401(d)) return;   /* 会话失效：回工作台重新登录 */
+    $('count').textContent = '';
+    $('rows').innerHTML = '';
+    $('create').style.display = 'none';
+    $('accnote').textContent = '账号管理需要管理员权限；如需开通请联系管理员。';
+    return setMsg(false, d.error);
+  }
+  $('create').style.display = '';
+  $('accnote').textContent = '新建账号、重置密码、角色调整与删除（操作走管理员接口并记入审计日志）。';
+  renderRows(d.users || []);
+}
+function renderRows(users){
+  $('count').textContent = `共 ${users.length} 个账号`;
+  $('rows').innerHTML = users.map(u => {
+    const isMe = meUser && u.user === meUser;
+    const roleBtn = isMe
+      ? `<button class="mini ghost" disabled title="不能修改自己的角色">${u.role === 'admin' ? '降权' : '提权'}</button>`
+      : `<button class="mini ghost" data-op="role" data-u="${esc(u.user)}" data-r="${esc(u.role)}">${u.role === 'admin' ? '降权' : '提权'}</button>`;
+    const delBtn = isMe
+      ? `<button class="mini danger" disabled title="不能删除自己的账号">删除</button>`
+      : `<button class="mini danger" data-op="del" data-u="${esc(u.user)}">删除</button>`;
+    return `<tr${isMe ? ' class="me"' : ''} data-u="${esc(u.user)}">
+      <td>${esc(u.user)}</td>
+      <td><span class="rolepill ${esc(u.role)}">${esc(u.role)}</span></td>
+      <td>${esc(u.created || '—')}</td>
+      <td>${u.active_sessions != null ? u.active_sessions : '—'}</td>
+      <td><div class="ops">
+        <button class="mini ghost" data-op="pwd" data-u="${esc(u.user)}">改密</button>
+        ${roleBtn}${delBtn}
+      </div>
+      <div class="pwdrow" hidden>
+        <input type="password" placeholder="新密码 ≥8 位，含字母和数字" aria-label="新密码">
+        <button class="mini" data-op="pwdok" data-u="${esc(u.user)}">确认</button>
+        <button class="mini ghost" data-op="pwdno">取消</button>
+      </div></td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="hint">没有账号</td></tr>';
+}
+$('rows').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-op]'); if (!b || b.disabled) return;
+  const op = b.dataset.op, name = b.dataset.u, tr = b.closest('tr');
+  if (op === 'pwd') {                                   /* 展开行内改密 */
+    tr.querySelectorAll('.pwdrow').forEach(r => r.hidden = true);
+    const row = tr.querySelector('.pwdrow'); row.hidden = false;
+    row.querySelector('input').focus();
+  } else if (op === 'pwdno') { tr.querySelector('.pwdrow').hidden = true;
+  } else if (op === 'pwdok') {
+    const input = tr.querySelector('.pwdrow input');
+    if (!input.value) return setMsg(false, '请输入新密码');
+    try {
+      const d = await (await fetch('/api/admin/users/' + encodeURIComponent(name) + '/password',
+        {method:'POST', headers:H(), body: JSON.stringify({password: input.value})})).json();
+      if (d.error) return setMsg(false, d.error);
+      if (name === meUser) { setMsg(true, '密码已重置；你的会话已下线，即将重新登录…');
+        setTimeout(() => location.reload(), 1500); return; }
+      setMsg(true, `已重置 ${name} 的密码`);
+      input.value = ''; tr.querySelector('.pwdrow').hidden = true;
+    } catch (ex) { setMsg(false, '重置失败: ' + ex.message); }
+  } else if (op === 'role') {
+    const next = b.dataset.r === 'admin' ? 'user' : 'admin';
+    try {
+      const d = await (await fetch('/api/admin/users/' + encodeURIComponent(name) + '/role',
+        {method:'POST', headers:H(), body: JSON.stringify({role: next})})).json();
+      if (d.error) return setMsg(false, d.error);
+      setMsg(true, `已将 ${name} 角色调整为 ${next}`);
+      loadUsers();
+    } catch (ex) { setMsg(false, '调整失败: ' + ex.message); }
+  } else if (op === 'del') {
+    if (!confirm(`确认删除用户「${name}」？其全部会话将立即失效。`)) return;
+    try {
+      const d = await (await fetch('/api/admin/users/' + encodeURIComponent(name),
+        {method:'DELETE', headers:H()})).json();
+      if (d.error) return setMsg(false, d.error);
+      setMsg(true, `已删除 ${name}`);
+      loadUsers();
+    } catch (ex) { setMsg(false, '删除失败: ' + ex.message); }
+  }
+});
+$('nadd').onclick = async () => {
+  try {
+    const d = await (await fetch('/api/admin/users', {method:'POST', headers:H(),
+      body: JSON.stringify({user: $('nu').value, password: $('np').value, role: $('nrole').value})})).json();
+    if (d.error) return setMsg(false, d.error);
+    setMsg(true, `已创建 ${d.user}（${d.role}），下次登录即生效`);
+    $('nu').value = ''; $('np').value = '';
+    loadUsers();
+  } catch (ex) { setMsg(false, '创建失败: ' + ex.message); }
+};
+
+/* ── 初始化 ── */
+(async () => {
+  loadHealth();
+  loadLLM();
+  try {
+    const me = await (await fetch('/api/me', {headers:H()})).json();
+    if (me.user) { setWho(me); meUser = me.user; }
+  } catch (ex) {}
+  loadUsers();
+})();
+
+/* F-10.4：导航滑动指示块（跨页用 rs_nav_last 记忆上一页位置 → 入场即滑动到位） */
+(function initNav(){
+  const nav = document.querySelector('.nav'); if (!nav) return;
+  const ind = nav.querySelector('.nav-ind'); const links = [...nav.querySelectorAll('a')];
+  const cur = Math.max(0, links.findIndex(a => a.classList.contains('on')));
+  const place = (i, animate) => {
+    const a = links[i]; if (!a) return;
+    ind.style.width = a.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  };
+  const last = parseInt(localStorage.getItem('rs_nav_last') || '-1', 10);
+  if (last >= 0 && last !== cur && links[last]) {
+    place(last, false);                       /* 先落在上一页位置（无过渡） */
+    void ind.offsetWidth;                     /* 强制回流，确保下次 transform 有过渡 */
+    requestAnimationFrame(() => { nav.classList.add('ready'); place(cur, true); });
+  } else {
+    place(cur, false);
+    requestAnimationFrame(() => nav.classList.add('ready'));
+  }
+  addEventListener('resize', () => place(cur, false));
+  localStorage.setItem('rs_nav_last', String(cur));
+})();
+
+</script>
+</body>
+</html>

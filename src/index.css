@@ -1,0 +1,576 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ═══════════════════════════════════════════════════════════════
+   ReviewStudio · Outcrowd Editorial × iOS 26 Liquid Glass System
+   Pearl-lavender atmospheric mist, luminous frosted glass cards,
+   obsidian ink primary controls & nav dock, CSS keyframe pulses.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --font-ui:
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans SC",
+    "Source Han Sans SC",
+    Arial,
+    sans-serif;
+
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-ios: cubic-bezier(0.34, 1.46, 0.64, 1);
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f2f4f9;
+  --fg: #14151a;
+  --fg-secondary: #525560;
+  --fg-muted: #8b8f9c;
+
+  /* Signature Outcrowd Obsidian + iOS System Semantics */
+  --ink-solid: #14151a;
+  --ink-solid-hover: #252730;
+  --ink-solid-fg: #ffffff;
+  --nav-dock-bg: #14151a;
+  --nav-dock-fg: rgba(255, 255, 255, 0.68);
+  --nav-dock-fg-hover: #ffffff;
+  --nav-dock-thumb: #ffffff;
+  --nav-dock-thumb-fg: #14151a;
+
+  --ios-blue: #007aff;
+  --ios-blue-hover: #0066dc;
+  --ios-blue-soft: rgba(0, 122, 255, 0.11);
+  --ios-indigo: #5856d6;
+  --ios-indigo-soft: rgba(88, 86, 214, 0.12);
+  --ios-green: #16a34a;
+  --ios-green-soft: rgba(22, 163, 74, 0.11);
+  --ios-orange: #ea8c00;
+  --ios-orange-soft: rgba(234, 140, 0, 0.12);
+  --ios-red: #e53935;
+  --ios-red-soft: rgba(229, 57, 53, 0.11);
+
+  /* Semantic Aliases */
+  --accent: var(--ios-blue);
+  --accent-soft: var(--ios-blue-soft);
+  --sev-high: var(--ios-red);
+  --sev-high-soft: var(--ios-red-soft);
+  --sev-mid: #d97706;
+  --sev-mid-soft: var(--ios-orange-soft);
+  --sev-low: #525560;
+  --sev-low-soft: rgba(82, 85, 96, 0.11);
+  --ok: #15803d;
+  --ok-soft: var(--ios-green-soft);
+
+  /* Liquid Glass Optical Layers (Light) */
+  --header-backdrop: rgba(242, 244, 249, 0.88);
+  --glass-nav: rgba(255, 255, 255, 0.82);
+  --glass-card: rgba(255, 255, 255, 0.84);
+  --glass-card-strong: rgba(255, 255, 255, 0.94);
+  --glass-field: rgba(248, 249, 252, 0.92);
+  --glass-field-focus: #ffffff;
+  --glass-track: rgba(20, 21, 26, 0.06);
+  --glass-thumb: #ffffff;
+  --glass-hover: rgba(20, 21, 26, 0.035);
+
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-hairline: rgba(20, 21, 26, 0.08);
+  --glass-specular: rgba(255, 255, 255, 0.98);
+  --glass-sheen: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(255, 255, 255, 0) 68%
+  );
+
+  --shadow-nav:
+    0 12px 30px -12px rgba(20, 21, 26, 0.12),
+    0 1px 4px rgba(20, 21, 26, 0.05),
+    0 0 0 0.5px rgba(20, 21, 26, 0.07);
+  --shadow-card:
+    0 14px 36px -18px rgba(20, 21, 26, 0.1),
+    0 2px 6px -1px rgba(20, 21, 26, 0.035),
+    0 0 0 1px rgba(20, 21, 26, 0.055);
+  --shadow-thumb:
+    0 2px 8px rgba(20, 21, 26, 0.1),
+    0 1px 2px rgba(20, 21, 26, 0.06);
+  --shadow-cta:
+    0 8px 20px -8px rgba(20, 21, 26, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-overlay:
+    0 28px 72px -12px rgba(15, 23, 42, 0.22),
+    0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --canvas: #0c0d12;
+  --fg: #f5f5f7;
+  --fg-secondary: #a1a4b0;
+  --fg-muted: #767a87;
+
+  --ink-solid: #f5f5f7;
+  --ink-solid-hover: #ffffff;
+  --ink-solid-fg: #111216;
+  --nav-dock-bg: rgba(255, 255, 255, 0.08);
+  --nav-dock-fg: rgba(245, 245, 247, 0.66);
+  --nav-dock-fg-hover: #ffffff;
+  --nav-dock-thumb: #f5f5f7;
+  --nav-dock-thumb-fg: #111216;
+
+  --ios-blue: #3898ff;
+  --ios-blue-hover: #58abff;
+  --ios-blue-soft: rgba(56, 152, 255, 0.18);
+  --ios-indigo: #7c7aff;
+  --ios-indigo-soft: rgba(124, 122, 255, 0.18);
+  --ios-green: #30d158;
+  --ios-green-soft: rgba(48, 209, 88, 0.16);
+  --ios-orange: #ff9f0a;
+  --ios-orange-soft: rgba(255, 159, 10, 0.18);
+  --ios-red: #ff5147;
+  --ios-red-soft: rgba(255, 81, 71, 0.18);
+
+  --accent: var(--ios-blue);
+  --accent-soft: var(--ios-blue-soft);
+  --sev-high: var(--ios-red);
+  --sev-high-soft: var(--ios-red-soft);
+  --sev-mid: var(--ios-orange);
+  --sev-mid-soft: var(--ios-orange-soft);
+  --sev-low: #a1a4b0;
+  --sev-low-soft: rgba(161, 164, 176, 0.16);
+  --ok: var(--ios-green);
+  --ok-soft: var(--ios-green-soft);
+
+  /* Liquid Glass Optical Layers (Dark) */
+  --header-backdrop: rgba(12, 13, 18, 0.86);
+  --glass-nav: rgba(24, 26, 34, 0.84);
+  --glass-card: rgba(22, 24, 31, 0.78);
+  --glass-card-strong: rgba(26, 28, 36, 0.92);
+  --glass-field: rgba(14, 16, 22, 0.76);
+  --glass-field-focus: rgba(20, 22, 30, 0.94);
+  --glass-track: rgba(255, 255, 255, 0.08);
+  --glass-thumb: rgba(255, 255, 255, 0.18);
+  --glass-hover: rgba(255, 255, 255, 0.06);
+
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hairline: rgba(255, 255, 255, 0.09);
+  --glass-specular: rgba(255, 255, 255, 0.22);
+  --glass-sheen: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    transparent 70%
+  );
+
+  --shadow-nav:
+    0 18px 44px -10px rgba(0, 0, 0, 0.6),
+    0 2px 10px rgba(0, 0, 0, 0.35),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  --shadow-card:
+    0 16px 38px -14px rgba(0, 0, 0, 0.54),
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  --shadow-thumb:
+    0 4px 12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-cta:
+    0 8px 22px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-overlay:
+    0 32px 80px -12px rgba(0, 0, 0, 0.78),
+    0 4px 20px rgba(0, 0, 0, 0.48);
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--fg);
+  background-color: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-ui);
+}
+
+/* Custom Liquid Glass Text Selection */
+::selection {
+  background: rgba(0, 122, 255, 0.22);
+  color: var(--fg);
+}
+
+.dark ::selection {
+  background: rgba(56, 152, 255, 0.34);
+  color: #ffffff;
+}
+
+/* Soft Outcrowd Pastel-Mist Atmospheric Wallpaper behind Liquid Glass */
+@keyframes iosAmbientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.2%, -1.2%, 0) scale(1.025);
+  }
+}
+
+/* Liquid Glass Active Text Selection & Mark Focus Pulse Keyframes */
+@keyframes liquidGlassSelectionPulse {
+  0%, 100% {
+    border-color: rgba(0, 122, 255, 0.48);
+    box-shadow:
+      0 0 0 3px rgba(0, 122, 255, 0.14),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+  50% {
+    border-color: rgba(0, 122, 255, 0.82);
+    box-shadow:
+      0 0 0 6px rgba(0, 122, 255, 0.08),
+      0 0 18px rgba(0, 122, 255, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes liquidGlassMarkPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgba(0, 122, 255, 0.22),
+      inset 0 -2px 0 var(--ios-blue);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(0, 122, 255, 0.12),
+      0 0 14px rgba(0, 122, 255, 0.26),
+      inset 0 -2px 0 var(--ios-blue);
+  }
+}
+
+@keyframes statusPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.45;
+  }
+}
+
+.ios-wallpaper {
+  position: fixed;
+  inset: -6%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 50% at 14% 8%, rgba(162, 198, 255, 0.34), transparent 64%),
+    radial-gradient(52% 48% at 86% 12%, rgba(208, 190, 255, 0.32), transparent 64%),
+    radial-gradient(50% 46% at 54% 96%, rgba(255, 212, 224, 0.28), transparent 66%),
+    radial-gradient(38% 36% at 86% 74%, rgba(176, 226, 232, 0.2), transparent 60%);
+  animation: iosAmbientDrift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dark .ios-wallpaper {
+  background:
+    radial-gradient(56% 48% at 16% 6%, rgba(56, 152, 255, 0.18), transparent 64%),
+    radial-gradient(52% 46% at 86% 10%, rgba(124, 122, 255, 0.18), transparent 62%),
+    radial-gradient(46% 42% at 52% 96%, rgba(244, 114, 182, 0.08), transparent 64%),
+    radial-gradient(40% 36% at 86% 74%, rgba(48, 209, 88, 0.07), transparent 60%);
+}
+
+/* ── Strict Numeral Discipline: round '0', tabular-nums, no slashed-zero ── */
+.numeric-text,
+.table-number,
+.order-number,
+.phone-number,
+.stat-number,
+.date-number {
+  font-family: var(--font-ui);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "zero" 0;
+}
+
+/* ── Outcrowd × iOS 26 Liquid Glass Surfaces ── */
+@layer components {
+  /* Full-width Sticky Header Shield: prevents scrolled cards from crossing or peeking above the navbar */
+  .ios-header-bar {
+    background: var(--header-backdrop);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    backdrop-filter: blur(28px) saturate(185%);
+    border-bottom: 1px solid var(--glass-hairline);
+  }
+
+  /* Outcrowd Obsidian Floating Center Navigation Dock */
+  .ios-nav-dock {
+    background: var(--nav-dock-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 8px 22px -10px rgba(20, 21, 26, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .ios-nav-dock-thumb {
+    background: var(--nav-dock-thumb);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .ios-nav {
+    position: relative;
+    background: var(--glass-nav);
+    -webkit-backdrop-filter: blur(36px) saturate(210%);
+    backdrop-filter: blur(36px) saturate(210%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--glass-specular),
+      var(--shadow-nav);
+  }
+
+  .ios-glass {
+    position: relative;
+    background: var(--glass-card);
+    -webkit-backdrop-filter: blur(30px) saturate(190%);
+    backdrop-filter: blur(30px) saturate(190%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow:
+      inset 0 1px 0 var(--glass-specular),
+      var(--shadow-card);
+  }
+
+  .ios-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--glass-sheen);
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .ios-glass > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ios-overlay {
+    background: var(--glass-card-strong);
+    -webkit-backdrop-filter: blur(42px) saturate(220%);
+    backdrop-filter: blur(42px) saturate(220%);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    box-shadow:
+      inset 0 1px 0 var(--glass-specular),
+      var(--shadow-overlay);
+  }
+
+  .ios-track {
+    background: var(--glass-track);
+    border: 0.5px solid var(--glass-hairline);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.035);
+  }
+
+  .ios-thumb {
+    background: var(--glass-thumb);
+    border: 0.5px solid var(--glass-specular);
+    box-shadow: var(--shadow-thumb);
+  }
+
+  .ios-field {
+    background: var(--glass-field);
+    color: var(--fg);
+    border: 1px solid var(--glass-hairline);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.025);
+    transition:
+      border-color 0.16s var(--ease-ios),
+      box-shadow 0.16s var(--ease-ios);
+  }
+
+  .ios-field::placeholder {
+    color: var(--fg-muted);
+  }
+
+  .ios-field:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--fg) 22%, transparent);
+  }
+
+  .ios-field:focus {
+    outline: none;
+    background: var(--glass-field-focus);
+    border-color: var(--ios-blue);
+    box-shadow: 0 0 0 3.5px var(--ios-blue-soft);
+  }
+
+  .ios-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Outcrowd Signature Obsidian Primary CTA */
+  .ios-btn-primary {
+    background: var(--ink-solid);
+    color: var(--ink-solid-fg);
+    border: 0.5px solid color-mix(in srgb, var(--ink-solid) 85%, #ffffff);
+    box-shadow: var(--shadow-cta);
+  }
+
+  .ios-btn-primary:hover:not(:disabled) {
+    background: var(--ink-solid-hover);
+  }
+
+  .ios-btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ios-btn-glass {
+    background: var(--glass-field);
+    color: var(--fg);
+    border: 1px solid var(--glass-hairline);
+    box-shadow:
+      inset 0 1px 0 var(--glass-specular),
+      0 1px 4px rgba(20, 21, 26, 0.04);
+  }
+
+  .ios-btn-glass:hover:not(:disabled) {
+    background: var(--glass-field-focus);
+    border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+  }
+
+  .ios-btn-glass:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .ios-btn-danger {
+    background: var(--ios-red-soft);
+    color: var(--ios-red);
+    border: 0.5px solid color-mix(in srgb, var(--ios-red) 28%, transparent);
+  }
+
+  .ios-btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--ios-red) 18%, transparent);
+  }
+
+  .ios-btn-danger:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ios-divider {
+    border-color: var(--glass-hairline);
+  }
+
+  /* Active Text Selection Liquid Glass Pulse State */
+  .rs-selection-active {
+    animation: liquidGlassSelectionPulse 2.1s ease-in-out infinite;
+  }
+
+  .rs-status-dot-pulse {
+    animation: statusPulseDot 1.4s ease-in-out infinite;
+  }
+}
+
+/* Highlighted marks in Workbench manuscript */
+.rs-mark {
+  border-radius: 6px;
+  padding: 1px 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.18s var(--ease-ios), box-shadow 0.18s var(--ease-ios);
+}
+
+.rs-mark-high {
+  background: rgba(229, 57, 53, 0.13);
+  color: #b71c1c;
+  box-shadow: inset 0 -2px 0 rgba(229, 57, 53, 0.62);
+}
+
+.dark .rs-mark-high {
+  background: rgba(255, 81, 71, 0.24);
+  color: #ffc2be;
+  box-shadow: inset 0 -2px 0 rgba(255, 81, 71, 0.8);
+}
+
+.rs-mark-mid {
+  background: rgba(234, 140, 0, 0.15);
+  color: #9a5300;
+  box-shadow: inset 0 -2px 0 rgba(234, 140, 0, 0.68);
+}
+
+.dark .rs-mark-mid {
+  background: rgba(255, 159, 10, 0.24);
+  color: #ffe0a8;
+  box-shadow: inset 0 -2px 0 rgba(255, 159, 10, 0.8);
+}
+
+.rs-mark-low {
+  background: rgba(0, 122, 255, 0.12);
+  color: #0051a8;
+  box-shadow: inset 0 -2px 0 rgba(0, 122, 255, 0.5);
+}
+
+.dark .rs-mark-low {
+  background: rgba(56, 152, 255, 0.22);
+  color: #b8dbff;
+  box-shadow: inset 0 -2px 0 rgba(56, 152, 255, 0.75);
+}
+
+.rs-mark-dim {
+  opacity: 0.2;
+}
+
+.rs-mark-active,
+.rs-mark-flash {
+  animation: liquidGlassMarkPulse 2s ease-in-out infinite;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ios-blue);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-wallpaper,
+  .rs-selection-active,
+  .rs-mark-active,
+  .rs-mark-flash,
+  .rs-status-dot-pulse {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

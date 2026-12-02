@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>审校台 · ReviewStudio</title>
+    <meta name="description" content="智能内容审校工作台，采用统一的 Apple Liquid Glass 视觉体系与单层顶部导航，集成文本审校、用量看板、知识库规则与系统设置。" />
+    <meta property="og:title" content="审校台 · ReviewStudio" />
+    <meta property="og:description" content="智能内容审校工作台，集成规则引擎与大模型双重审校、用量看板、知识库管理与系统设置。" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23007aff'/><circle cx='32' cy='32' r='14' fill='none' stroke='white' stroke-width='4.5'/><circle cx='32' cy='32' r='5' fill='white'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        var t = localStorage.getItem('rs_theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('dark', t === 'dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

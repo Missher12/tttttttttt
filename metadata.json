@@ -1,0 +1,8 @@
+{
+  "name": "审校台 · ReviewStudio",
+  "description": "智能内容审校工作台，采用统一的 Apple Liquid Glass 视觉体系与单层顶部导航，集成文本审校、用量看板、知识库规则与系统设置。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
